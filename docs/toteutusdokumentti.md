@@ -34,7 +34,7 @@ Ohjelmassa on komentorivikäyttöliittymä, joka on selkeä ja riittävä projek
 
 ## Laajojen kielimallien käyttö
 
-Työn tekemisen tukena on käytetty läpi projektin ChatGPT:tä. Projektin alussa suunnitellessani ohjelman raameja ja komponentteja pyysin vahvistusta ideoilleni ja ehdotuksia ohjelman vaiheittaiselle toteuttamiselle, jotta varmistuisin siitä, etten ole ajautumassa väärille raiteille. Olen pyytänyt kehitysehdotuksia etenkin yksikkötesteille, sekä hyödyntänyt tekoälyä joskus myös bugien löytämisessä. Lisäksi olen pyytänyt tekoälyä selittämään joitakin projektissa tarvittavia algoritmeja. Tässä olen huomannut tekoälyn olevan usein parempi kuin löytämäni tekstilähde.
+Työn tekemisen tukena on käytetty läpi projektin ChatGPT:n GPT-6.2-mallia. Projektin alussa suunnitellessani ohjelman raameja ja komponentteja pyysin vahvistusta ideoilleni ja ehdotuksia ohjelman vaiheittaiselle toteuttamiselle, jotta varmistuisin siitä, etten ole ajautumassa väärille raiteille. Olen pyytänyt kehitysehdotuksia etenkin yksikkötesteille, sekä hyödyntänyt tekoälyä joskus myös bugien löytämisessä. Lisäksi olen pyytänyt tekoälyä selittämään joitakin projektissa tarvittavia algoritmeja. Tässä olen huomannut tekoälyn olevan usein parempi kuin löytämäni tekstilähde.
 
 ## Lähteet
 
