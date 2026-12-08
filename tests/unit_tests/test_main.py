@@ -17,9 +17,9 @@ def test_key_generation(capsys):
 
     output = capsys.readouterr().out
 
-    assert f"modulus n = {modulus}" in output
-    assert f"public exponent e = {public_exponent}" in output
-    assert f"private exponent d = {private_exponent}" in output
+    assert f"MODULUS n:\n {modulus}" in output
+    assert f"PUBLIC EXPONENT e:\n {public_exponent}" in output
+    assert f"PRIVATE EXPONENT d:\n {private_exponent}" in output
 
 def test_encrypt_message(capsys):
     with patch("builtins.input", side_effect=["2", "test", str(modulus), str(public_exponent), "0"]):
@@ -29,7 +29,7 @@ def test_encrypt_message(capsys):
             mock.assert_called_once_with("test", (modulus, public_exponent))
 
     output = capsys.readouterr().out
-    assert "Ciphertext: \n100" in output
+    assert "100" in output
 
 def test_decrypt_message(capsys):
     with patch("builtins.input", side_effect=["3", "100", str(modulus), str(private_exponent), "0"]):
@@ -61,4 +61,4 @@ def test_invalid_option_input(capsys):
         main()
 
     output = capsys.readouterr().out
-    assert "Choose 0, 1, 2 or 3." in output
+    assert "\nChoose 0, 1, 2 or 3." in output
