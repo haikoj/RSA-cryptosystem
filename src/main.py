@@ -6,11 +6,12 @@ def main():
     """Runs the RSA cryptosystem"""
 
     while True:
-        print("\n1: Generate RSA keys")
+        print("\n---------- RSA CRYPTOSYSTEM ----------")
+        print("1: Generate RSA keys")
         print("2: Encrypt your message")
         print("3: Decrypt a message")
         print("0: Quit")
-        option = input("Choose an option 1, 2, 3 or 0\n")
+        option = input("\nChoose an option 1, 2, 3 or 0: ")
 
         if option == "0":
             break
@@ -19,41 +20,48 @@ def main():
             small_primes = sieve(10000)
             public_key, private_key = keygen(small_primes)
 
-            print("Public key:")
-            print(f"modulus n = {public_key[0]}")
-            print(f"public exponent e = {public_key[1]}")
+            print("\n---------- PUBLIC KEY ----------")
+            print(f"\n MODULUS n:\n {public_key[0]}")
+            print(f"\nPUBLIC EXPONENT e:\n {public_key[1]}")
 
-            print("Private key:")
-            print(f"modulus n = {private_key[0]}")
-            print(f"private exponent d = {private_key[1]}")
+            print("\n---------- PRIVATE KEY ----------")
+            print(f"\nMODULUS n:\n {private_key[0]}")
+            print(f"\nPRIVATE EXPONENT d:\n {private_key[1]}")
+            print("_________________________________________" \
+            "_______________________________________")
+
 
         elif option == "2":
             try:
-                message = input("Your message to Bob, which Eve cannot read: ")
-                n = int(input("Enter your modulus: "))
-                e = int(input("Enter public exponent e: "))
+                message = input("\nYour message to Bob, which Eve cannot read: ")
+                n = int(input("\nEnter your modulus: "))
+                e = int(input("\nEnter public exponent e: "))
 
                 ciphertext = encrypt(message, (n, e))
 
-                print(f"Ciphertext: \n{ciphertext}")
+                print("\n\n---------- CIPHERTEXT ----------")
+                print(f"\n{ciphertext}")
+                print("\n----------------------------------")
 
             except ValueError as error:
-                print(f"Error: {error}")
+                print(f"\nError: {error}")
 
         elif option == "3":
             try:
-                ciphertext = int(input("Enter ciphertext: "))
-                n = int(input("Enter your modulus: "))
-                d = int(input("Enter your private exponent d: "))
+                ciphertext = int(input("\nEnter ciphertext: "))
+                n = int(input("\nEnter your modulus: "))
+                d = int(input("\nEnter your private exponent d: "))
 
                 decrypted_message = decrypt(ciphertext, (n, d))
 
-                print(decrypted_message)
+                print("\n\n---------- DECRYPTED MESSAGE ----------")
+                print(f"\n{decrypted_message}")
+                print("\n----------------------------------")
 
             except (ValueError, UnicodeDecodeError) as error:
-                print(f"Error: {error}")
+                print(f"\nError: {error}")
 
-        else: print("Choose 0, 1, 2 or 3.")
+        else: print("\nChoose 0, 1, 2 or 3.")
 
 
 if __name__ == "__main__":
