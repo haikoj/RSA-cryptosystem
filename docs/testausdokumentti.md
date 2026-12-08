@@ -7,12 +7,13 @@
 Name                           Stmts   Miss Branch BrPart  Cover   Missing
 --------------------------------------------------------------------------
 src/generator.py                  29      0     10      0   100%
-src/main.py                       42      1     10      1    96%   60
+src/main.py                       48      1     10      1    97%   68
 src/miller_rabin.py               24      0     16      0   100%
 src/rsa.py                        11      0      2      0   100%
 src/sieve_of_eratosthenes.py       8      0      6      0   100%
 --------------------------------------------------------------------------
-TOTAL                            114      1     44      1    99%
+TOTAL                            120      1     44      1    99%
+
 
 ```
 
