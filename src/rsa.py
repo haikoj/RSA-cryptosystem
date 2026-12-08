@@ -13,6 +13,7 @@ def decrypt(ciphertext, private_key):
     """Decrypt the ciphertext using the private key."""
     n, d = private_key
     msg = pow(ciphertext, d, n)
+    # Calculates the amount of bytes needed for representing this message
     msg_length = (msg.bit_length()+7) // 8
 
     return msg.to_bytes(msg_length, "big").decode("utf-8")

@@ -33,11 +33,14 @@ def keygen(small_primes):
         if n.bit_length() != 2048:
             continue
 
+        # Calculates Euler's totient function
         phi = (p-1) * (q-1)
 
+        # This ensures that e and phi are coprime
         if math.gcd(e, phi) != 1:
             continue
 
+        # modular inverse of e is calculated to get private exponent d
         d = pow(e, -1, phi)
 
         pub = (n, e)
