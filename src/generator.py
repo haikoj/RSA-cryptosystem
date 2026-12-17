@@ -1,7 +1,7 @@
 import secrets
-import math
 
 from miller_rabin import miller_rabin
+from euclidean import are_coprime, extended_euclidean
 
 
 def primegen(small_primes, bits=1024, k=40):
@@ -37,11 +37,11 @@ def keygen(small_primes):
         phi = (p-1) * (q-1)
 
         # This ensures that e and phi are coprime
-        if math.gcd(e, phi) != 1:
+        if not are_coprime(e, phi):
             continue
 
         # modular inverse of e is calculated to get private exponent d
-        d = pow(e, -1, phi)
+        d = extended_euclidean(e, phi)
 
         pub = (n, e)
         priv = (n, d)
